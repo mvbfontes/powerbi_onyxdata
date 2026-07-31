@@ -1,0 +1,449 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "f5edbf29330f68e5fced",
+  "position": {
+    "x": 237.66880481738445,
+    "y": 96.515250687262721,
+    "z": 4000,
+    "height": 608.04607932975512,
+    "width": 968.77182877339965,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "EXECUTIVE SUMMARY — AI IMPACT ON THE WORKFORCE (2021-2024)",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Global AI adoption nearly doubled between 2021 and 2024, from "
+                  },
+                  {
+                    "value": "20.7%",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " to "
+                  },
+                  {
+                    "value": "39.1%",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " of the workforce. The turning point was "
+                  },
+                  {
+                    "value": "Q4 2022",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": ", when adoption jumped from 22.5% to "
+                  },
+                  {
+                    "value": "40.2%",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " in a single quarter, coinciding with the arrival of generative AI tools. Weekly AI usage hours per worker more than doubled over the same period."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Since the generative AI era began, "
+                  },
+                  {
+                    "value": "382K",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " jobs have been displaced (vs. 205K before), while only "
+                  },
+                  {
+                    "value": "187K",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " new jobs were created. The job-replacement ratio actually fell, from "
+                  },
+                  {
+                    "value": "53%",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " (pre-Gen AI era) to "
+                  },
+                  {
+                    "value": "49% ",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "(Gen AI era) — generative AI accelerated displacement while creating proportionally fewer new jobs. Reskilling investment grew "
+                  },
+                  {
+                    "value": "69%",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " ($22.9M to $38.7M), lagging the "
+                  },
+                  {
+                    "value": "87%",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " rise in displacement."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "INDUSTRIES AT RISK",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Manufacturing and Public Health combine the highest automation exposure ("
+                  },
+                  {
+                    "value": "95/100",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": ") with the lowest AI investment "
+                  },
+                  {
+                    "value": "(1.8-2.1%",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " of revenue). Manufacturing invests only "
+                  },
+                  {
+                    "value": "~$33",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " in reskilling per displaced job — the weakest safety net of any industry."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "SKILLS",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Manual Skilled Trades has the highest AI-replaceability score ("
+                  },
+                  {
+                    "value": "79.6/100",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": ") yet receives only "
+                  },
+                  {
+                    "value": "~$31",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " in reskilling investment per displaced worker, versus "
+                  },
+                  {
+                    "value": "~$188",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " for Social & Interpersonal roles, which are far less replaceable. Reskilling spend is misaligned with actual risk."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "COUNTRIES & REGIONS",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Developed and emerging economies adopt AI at similar rates ("
+                  },
+                  {
+                    "value": "31.0%",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " vs "
+                  },
+                  {
+                    "value": "30.2%",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": ") despite a huge gap in digital infrastructure (75.3 vs 52.1) and STEM graduates (2,042 vs 1,161 per 100K). But emerging economies convert only "
+                  },
+                  {
+                    "value": "47.6%",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " of displacement into new jobs, vs. "
+                  },
+                  {
+                    "value": "52.9%",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " in developed ones. Asia-Pacific emerging markets carry the highest displacement volume (116K jobs). China and India show the highest risk scores (6.1, 5.8) paired with the weakest job-replacement ratios ("
+                  },
+                  {
+                    "value": "41%, 28%",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": ")."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "BIGGEST INVESTMENT GAPS",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Italy (Food & Beverage), South Korea (Automotive), and the UK (Food & Beverage) show the highest displacement-risk scores in the dataset ("
+                  },
+                  {
+                    "value": "8.4-10 of 10",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": ") paired with "
+                  },
+                  {
+                    "value": "under $8",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " in reskilling investment per job — essentially no policy response where it's needed most."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "RECOMMENDATIONS",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1. Direct emergency funding to Manufacturing and Manual Skilled Trades, where risk is high and investment is nearly absent."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2. Rebalance reskilling budgets across skill categories, shifting funds toward underfunded high-risk groups."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3. Target support to emerging Asia-Pacific and Latin America, where job-replacement ratios are weakest."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "4. Investigate the critical country-industry pairs with near-zero investment (Italy/Food, South Korea/Automotive, UK/Food)."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "5. Track the falling job-replacement ratio ("
+                  },
+                  {
+                    "value": "53%→49%",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": ") as an early-warning indicator for the next two years."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

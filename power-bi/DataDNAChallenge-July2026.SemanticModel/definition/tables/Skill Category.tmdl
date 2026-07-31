@@ -1,0 +1,93 @@
+table 'Skill Category'
+	lineageTag: 79fb8493-f7e7-4e08-a591-1997051510a4
+
+	column 'Skill Category ID'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: b272cdc6-2b7e-4ff7-9c94-c14fdf95965c
+		summarizeBy: none
+		sourceColumn: skill_category_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Skill Category'
+		dataType: string
+		lineageTag: bdfa3af2-b80b-45f3-af7b-6488a417c642
+		summarizeBy: none
+		sourceColumn: skill_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Code
+		dataType: string
+		lineageTag: 3c4483ed-fef7-412f-870d-ba35370aaf87
+		summarizeBy: none
+		sourceColumn: skill_category_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AI Replaceability Score'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 070d4e53-d864-4d4c-aa93-be8e2f602af8
+		summarizeBy: none
+		sourceColumn: ai_replaceability_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AI Augmentation Potential'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4821efef-d9ce-44d6-927e-cbd583202a5f
+		summarizeBy: none
+		sourceColumn: ai_augmentation_potential
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Median Reskilling Duration (Months)'
+		dataType: double
+		formatString: 0.00
+		lineageTag: e2948c6d-b85f-44a5-a471-3403c9925cf8
+		summarizeBy: none
+		sourceColumn: median_reskilling_duration_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Typical Education Level'
+		dataType: string
+		lineageTag: 86e753b1-74ad-4ef7-9f9f-87892f5593fa
+		summarizeBy: none
+		sourceColumn: typical_education_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Global Worker Share %'
+		dataType: decimal
+		formatString: #,0.00%
+		lineageTag: 370a3907-9139-461b-a3b4-6baf569fca37
+		summarizeBy: none
+		sourceColumn: global_worker_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_skill_category = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/mvbfontes/powerbi_onyxdata/main/data/dim_skill_category.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"skill_category_id", Int64.Type}, {"skill_category_name", type text}, {"skill_category_code", type text}, {"ai_replaceability_score", Currency.Type}, {"ai_augmentation_potential", Currency.Type}, {"median_reskilling_duration_months", Number.Type}, {"typical_education_level", type text}, {"global_worker_share_pct", Currency.Type}},"en-US"),
+				    #"Coluna dividida" = Table.TransformColumns(#"Tipo Alterado", {{"ai_replaceability_score", each _ / 100,00, Currency.Type}}),
+				    #"Coluna dividida1" = Table.TransformColumns(#"Coluna dividida", {{"ai_augmentation_potential", each _ / 100, Currency.Type}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Coluna dividida1",{{"ai_replaceability_score", type number}, {"ai_augmentation_potential", type number}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,124 @@
+table Country
+	lineageTag: 3e904c42-89fa-4ce9-8851-e94f1753c924
+
+	column 'Country ID'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 00270b4d-01d0-47dd-a961-838776b8e9a1
+		summarizeBy: none
+		sourceColumn: country_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Code'
+		dataType: string
+		lineageTag: 06e14efc-6e10-43e7-98f6-440363bc9393
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 3077b90b-7c6b-4085-8bf9-d4d2107f7d76
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: f789bbb6-95db-47ab-8993-973802ea8a83
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Development Tier'
+		dataType: string
+		lineageTag: 5a42941a-e8a3-4c2f-8596-081d54eb9e04
+		summarizeBy: none
+		sourceColumn: development_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GDP per Capita'
+		dataType: decimal
+		formatString: $#,0
+		lineageTag: 76d05172-30bc-4f9b-a1bb-34b6739c2edd
+		summarizeBy: none
+		sourceColumn: gdp_per_capita_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Digital Infrastructure Score'
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: 8f012bd7-1b31-4846-b133-b6e1f8e1e6ee
+		summarizeBy: none
+		sourceColumn: digital_infrastructure_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AI Policy Maturity'
+		dataType: string
+		lineageTag: f3bfabc6-21de-4228-91f5-6c7b59b74b96
+		summarizeBy: none
+		sourceColumn: ai_policy_maturity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Internet Penetration %'
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: a82cc25f-3c8e-45d3-b72e-2cbbaff172c8
+		summarizeBy: none
+		sourceColumn: internet_penetration_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STEM Graduates per 100K'
+		dataType: int64
+		formatString: #,0
+		lineageTag: ba98396b-9d30-4de2-81c8-877ed3003671
+		summarizeBy: none
+		sourceColumn: stem_graduates_per_100k
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	partition dim_country = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/mvbfontes/powerbi_onyxdata/main/data/dim_country.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(
+				    #"Cabeçalhos Promovidos",
+				    {
+				        {"country_id", Int64.Type},
+				        {"country_code", type text},
+				        {"country_name", type text},
+				        {"region", type text},
+				        {"development_tier", type text},
+				        {"gdp_per_capita_usd", Currency.Type},
+				        {"digital_infrastructure_score", Currency.Type},
+				        {"ai_policy_maturity", type text},
+				        {"internet_penetration_pct", Currency.Type},
+				        {"stem_graduates_per_100k", Int64.Type}
+				    },
+				    "en-US"
+				)
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

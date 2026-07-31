@@ -1,0 +1,16 @@
+relationship AutoDetected_a30bfc26-c00d-402a-b56a-ee34d44a7c89
+	fromColumn: 'Workforce AI Index'.'Country ID'
+	toColumn: Country.'Country ID'
+
+relationship AutoDetected_35c12feb-281a-43f3-a8a9-5cef29a08cd0
+	fromColumn: 'Workforce AI Index'.'Date ID'
+	toColumn: Date.'Date ID'
+
+relationship AutoDetected_8df08026-5978-4877-b476-455409f0f79d
+	fromColumn: 'Workforce AI Index'.'Industry ID'
+	toColumn: Industry.'Industry ID'
+
+relationship AutoDetected_4f044c6a-a076-41b3-bf14-3289cc71fa26
+	fromColumn: 'Workforce AI Index'.'Skill Category ID'
+	toColumn: 'Skill Category'.'Skill Category ID'
+

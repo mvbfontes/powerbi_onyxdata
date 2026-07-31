@@ -1,0 +1,92 @@
+table Industry
+	lineageTag: d1885b3b-7ba9-4d3a-b2cc-d9398687f3c5
+
+	column 'Industry ID'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 1c79973a-44bf-4401-b8e9-3f59d448dee0
+		summarizeBy: none
+		sourceColumn: industry_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Industry
+		dataType: string
+		lineageTag: cf5b1f5b-716f-409e-8946-2a8a3f1a8369
+		summarizeBy: none
+		sourceColumn: industry_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sector
+		dataType: string
+		lineageTag: 76e2beed-54a1-4363-9ef1-5fb2274aeb39
+		summarizeBy: none
+		sourceColumn: industry_sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Automation Susceptibility'
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: c23325c3-f870-467c-86c9-711bde6e81c8
+		summarizeBy: none
+		sourceColumn: automation_susceptibility
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AI Investment % Revenue'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 5db87d69-2b52-4946-a31f-2f563ec8eadf
+		summarizeBy: none
+		sourceColumn: avg_ai_investment_pct_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AI Adoption Stage'
+		dataType: string
+		lineageTag: 3eafb585-9341-4f66-9f17-9566b2f8fb42
+		summarizeBy: none
+		sourceColumn: ai_adoption_stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Global Workforce (Millions)'
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: 2f51ed94-f635-42e5-a65c-042a4dcc2203
+		summarizeBy: none
+		sourceColumn: global_workforce_millions
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary AI Use Case'
+		dataType: string
+		lineageTag: c44900c0-058e-4871-962f-4ac2e81de213
+		summarizeBy: none
+		sourceColumn: primary_ai_use_case
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_industry = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/mvbfontes/powerbi_onyxdata/main/data/dim_industry.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"industry_id", Int64.Type}, {"industry_name", type text}, {"industry_sector", type text}, {"automation_susceptibility", Currency.Type}, {"avg_ai_investment_pct_revenue", Currency.Type}, {"ai_adoption_stage", type text}, {"global_workforce_millions", Currency.Type}, {"primary_ai_use_case", type text}}, "en-US"
+				),
+				    #"Divided Column" = Table.TransformColumns(#"Tipo Alterado", {{"avg_ai_investment_pct_revenue", each _ / 100, Currency.Type}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Divided Column",{{"avg_ai_investment_pct_revenue", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

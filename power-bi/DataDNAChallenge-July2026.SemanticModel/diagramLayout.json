@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 75.428570338657934
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 816.94237422184324,
+            "y": 313.62423100021238
+          },
+          "nodeIndex": "dim_country",
+          "nodeLineageTag": "3e904c42-89fa-4ce9-8851-e94f1753c924",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 365.35644394821168
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "c737ae64-29c6-41cd-9420-a44a882b8304",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 443.56174385433246,
+            "y": 726.70899029833367
+          },
+          "nodeIndex": "dim_industry",
+          "nodeLineageTag": "d1885b3b-7ba9-4d3a-b2cc-d9398687f3c5",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 350.19121235536778,
+            "y": -50
+          },
+          "nodeIndex": "dim_skill_category",
+          "nodeLineageTag": "79fb8493-f7e7-4e08-a591-1997051510a4",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 472.40453313830687,
+            "y": 297.36914899175162
+          },
+          "nodeIndex": "fact_workforce_ai_index",
+          "nodeLineageTag": "ce8f7288-2f1f-41a7-a5a3-6096450961b5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

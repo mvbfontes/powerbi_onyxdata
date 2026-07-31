@@ -1,0 +1,113 @@
+table Date
+	lineageTag: c737ae64-29c6-41cd-9420-a44a882b8304
+
+	/// Retorna o rótulo (Ano/Trimestre) do período mais recente que possui informações registradas na tabela fato Workforce AI Index.
+	measure 'Last Date' =
+			VAR MaxDataDate =
+			    CALCULATE ( MAX ( 'Date'[Date] ), 'Workforce AI Index' )
+			RETURN
+			    CALCULATE (
+			        MAX ( 'Date'[Year Quarter] ),
+			        'Date'[Date] = MaxDataDate
+			    )
+		lineageTag: a159d046-2cbf-49ff-9161-64e5f32bb289
+
+	column 'Date ID'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 861660e7-8ea4-4861-b76e-f9097f29e287
+		summarizeBy: none
+		sourceColumn: date_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: e964d91f-760c-4ce2-a42d-de11f4c80b67
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 951ae3a7-4ecc-4ce9-8bf7-671864752f98
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Quarter'
+		dataType: string
+		lineageTag: 905eb676-a106-47ee-beb1-14328888e1a1
+		summarizeBy: none
+		sourceColumn: year_quarter_label
+		sortByColumn: Date
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: fa0b61b7-550f-4d0a-8f3f-38dfd4d90cd8
+		summarizeBy: none
+		sourceColumn: date
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Is Pandemic Period'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 87f76f5a-1da3-42e7-a59f-439702f350f1
+		summarizeBy: none
+		sourceColumn: is_pandemic_period
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Generative AI Era'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 59730f6e-b954-4e55-85ea-f99268f0db29
+		summarizeBy: none
+		sourceColumn: generative_ai_era
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: e0ed58d3-499e-49b5-b1cd-3f7861bfa301
+
+		level Year
+			lineageTag: 022550fd-7601-4be2-a052-22b9e1af0e7c
+			column: Year
+
+		level 'Year Quarter'
+			lineageTag: b57bad80-1bed-4b86-a27d-cc3a3affef01
+			column: 'Year Quarter'
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/mvbfontes/powerbi_onyxdata/main/data/dim_date.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"date_id", Int64.Type}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"year_quarter_label", type text}, {"period_start_date", type date}, {"is_pandemic_period", type logical}, {"generative_ai_era", type logical}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"period_start_date", "date"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

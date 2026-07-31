@@ -1,0 +1,23 @@
+/// Tabela carregada via Power Query com o carimbo de data/hora do momento em que o modelo foi atualizado pela última vez (só muda quando há um refresh de verdade, não ao abrir o relatório).
+table 'Refresh Info'
+	isHidden
+	lineageTag: 3b6e402b-1c90-46ea-81d3-cdf86c966f4e
+
+	/// Retorna a data e hora do último refresh real do modelo (carregado via Power Query, só muda quando os dados são atualizados de verdade).
+	measure 'Latest Refresh' = MAX('Refresh Info'[Last Refresh])
+		formatString: Short Date
+		lineageTag: 038a09b8-650a-4e9d-afb9-d60af7362237
+
+	column 'Last Refresh'
+		dataType: dateTime
+		lineageTag: 7b27d63a-2b54-4f7d-bb93-79187f864a7c
+		sourceColumn: Last Refresh
+
+	partition 'Refresh Info' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table[Last Refresh = datetime], {{DateTime.LocalNow()}})
+				in
+				    Source
+

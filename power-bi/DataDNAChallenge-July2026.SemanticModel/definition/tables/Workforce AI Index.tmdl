@@ -1,0 +1,1430 @@
+table 'Workforce AI Index'
+	lineageTag: ce8f7288-2f1f-41a7-a5a3-6096450961b5
+
+	/// Avg. AI Adoption Rate: Percentage (0–100) of the workforce segment actively using AI tools
+	/// 
+	measure 'Total AI Adoption Rate' = DIVIDE(AVERAGE([AI Adoption Rate]),100)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 658af3c0-105b-4490-8c08-2d0e09b6fe3a
+
+	measure 'Average Productivity Impact' = AVERAGE([Productivity Impact Score])
+		formatString: 0.0
+		lineageTag: f8ec47fc-dac4-46e9-b7c9-1368cd3b7a1d
+
+	measure 'Average Displacement Risk' = AVERAGE([Displacement Risk Index])
+		formatString: #,0.0
+		lineageTag: a4a0a96f-b6a4-487d-8591-f29d29233471
+
+	measure 'Average Data Confidence Score' = AVERAGE([Data Confidence Score])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 69914cf1-e634-45c9-bbd5-aeb4446a3a0c
+
+	measure 'Total Jobs Displaced' = SUM([Jobs Displaced Count])
+		formatString: #,0
+		lineageTag: cab30aaf-f65a-40ea-8510-7ead24092c94
+
+	measure 'Total Jobs Created' = SUM([Jobs Created Count])
+		formatString: #,0
+		lineageTag: 653b010b-72d2-46c0-9b18-b4a84aa5d49d
+
+	measure 'Net Job Change' = [Total Jobs Created] - [Total Jobs Displaced]
+		formatString: #,0
+		lineageTag: 17b804d3-23e4-426a-94a0-62aae5e593ef
+
+	measure 'Job Displacement Rate' = DIVIDE([Total Jobs Displaced], SUM([Workforce Size]))
+		formatString: 0.0%
+		lineageTag: 9579cebf-a040-4b88-a0f9-0f2feb2ec4ba
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Total Workforce Size' = SUM([Workforce Size])
+		formatString: #,0
+		lineageTag: 0e1ddc06-cc67-4f79-ab0d-d8c7bb416213
+
+	measure 'Total Reskilling Investment' = SUM([Reskilling Investment USD])
+		formatString: $#,0
+		lineageTag: fdbfa549-3341-4dee-92ba-4cb65dcaf6c8
+
+	measure 'Investment per Job Displaced' = DIVIDE([Total Reskilling Investment], [Total Jobs Displaced])
+		formatString: $#,0.00
+		lineageTag: ef1cd505-73b0-4674-89f2-1a019955aad7
+
+	measure 'Average Wage Change %' = AVERAGE([Avg Wage Change %])
+		formatString: 0.00%
+		lineageTag: 9cdd6ba9-0497-44b6-b787-7e6ad7e28d63
+
+	/// Average number of hours per week that employees report using AI tools, based on survey period averages.
+	measure 'Average AI Tool Usage Hours per Week' = AVERAGE([AI Tool Usage Hours per Week])
+		formatString: 0.0" hrs/wk"
+		lineageTag: 323c155c-7ea1-45ae-8672-3fd06c4ee243
+
+	measure 'Countries Analyzed' = DISTINCTCOUNT([Country ID])
+		formatString: 0
+		lineageTag: 218c34f8-1e23-43fb-8a4f-8ddc3af30ce9
+
+	measure 'Industries Analyzed' = DISTINCTCOUNT([Industry ID])
+		formatString: 0
+		lineageTag: 68047075-4fc6-4ec5-b7f9-abad5759da68
+
+	measure 'Skill Categories Tracked' = DISTINCTCOUNT([Skill Category ID])
+		formatString: 0
+		lineageTag: 3a78fefd-7695-4eea-bbb7-a6554efa098e
+
+	measure 'Total AI Adoption Rate Last Period' =
+			
+			VAR UltimoPeriodo =
+			    MAXX(
+			        FILTER(
+			            ALL('Date'[Date ID]),
+			            NOT ISBLANK(
+			                CALCULATE([Total AI Adoption Rate])
+			            )
+			    ),
+			    'Date'[Date ID])
+			
+			RETURN
+			    CALCULATE(
+			        [Total AI Adoption Rate],
+			            'Date'[Date ID] = UltimoPeriodo
+			        )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		lineageTag: c6282711-328a-4fb3-84c2-05f049859911
+
+	measure 'Average AI Tool Usage Hours per Week Last Period' =
+			
+			VAR UltimoPeriodo =
+			    MAXX(
+			        FILTER(
+			            ALL('Date'[Date ID]),
+			            NOT ISBLANK(
+			                CALCULATE([Average AI Tool Usage Hours per Week])
+			            )
+			    ),
+			    'Date'[Date ID])
+			
+			RETURN
+			    CALCULATE(
+			        [Average AI Tool Usage Hours per Week],
+			            'Date'[Date ID] = UltimoPeriodo
+			        )
+		formatString: #,0.0
+		lineageTag: 720d3de7-3a19-4dc9-bc51-70d1159a6522
+
+	measure 'Total Survey Observations' = COUNTROWS('Workforce AI Index')
+		formatString: 0
+		lineageTag: 453353aa-9fd5-44bd-b415-ebe66adc1934
+
+	measure 'Total AI Adoption Rate YoY%' =
+			
+			VAR TemUmAno =
+			    HASONEVALUE('Date'[year])
+			
+			VAR TemUmTrimestre =
+			    HASONEVALUE('Date'[Year Quarter])
+			
+			VAR ValorAtual =
+			    [Total AI Adoption Rate]
+			
+			VAR ValorAnterior =
+			    IF(
+			        TemUmTrimestre,
+			        CALCULATE(
+			            [Total AI Adoption Rate],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[Date ID] = MAX('Date'[Date ID]) - 4
+			            )
+			        ),
+			        CALCULATE(
+			            [Total AI Adoption Rate],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[year] = MAX('Date'[Year]) - 1
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT TemUmAno && NOT TemUmTrimestre,
+			        BLANK(),
+			        DIVIDE(
+			            ValorAtual - ValorAnterior,
+			            ValorAnterior
+			        )
+			    )
+		formatString: ▲+#,##0.0%;▼-#,##0.0%;0.0%
+		displayFolder: YoY %
+		lineageTag: a2edbfc9-7adf-4e40-bea0-25643acb8d42
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Average Productivity Impact YoY%' =
+			
+			VAR TemUmAno =
+			    HASONEVALUE('Date'[year])
+			
+			VAR TemUmTrimestre =
+			    HASONEVALUE('Date'[Year Quarter])
+			
+			VAR ValorAtual =
+			    [Average Productivity Impact]
+			
+			VAR ValorAnterior =
+			    IF(
+			        TemUmTrimestre,
+			        CALCULATE(
+			            [Average Productivity Impact],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[Date ID] = MAX('Date'[Date ID]) - 4
+			            )
+			        ),
+			        CALCULATE(
+			            [Average Productivity Impact],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[year] = MAX('Date'[Year]) - 1
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT TemUmAno && NOT TemUmTrimestre,
+			        BLANK(),
+			        DIVIDE(
+			            ValorAtual - ValorAnterior,
+			            ValorAnterior
+			        )
+			    )
+		formatString: ▲+#,##0.0%;▼-#,##0.0%;0.0%
+		displayFolder: YoY %
+		lineageTag: 0b8b7986-9a13-4544-a48f-999a4060f0f9
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Average Displacement Risk YoY%' =
+			
+			VAR TemUmAno =
+			    HASONEVALUE('Date'[year])
+			
+			VAR TemUmTrimestre =
+			    HASONEVALUE('Date'[Year Quarter])
+			
+			VAR ValorAtual =
+			    [Average Displacement Risk]
+			
+			VAR ValorAnterior =
+			    IF(
+			        TemUmTrimestre,
+			        CALCULATE(
+			            [Average Displacement Risk],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[Date ID] = MAX('Date'[Date ID]) - 4
+			            )
+			        ),
+			        CALCULATE(
+			            [Average Displacement Risk],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[year] = MAX('Date'[Year]) - 1
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT TemUmAno && NOT TemUmTrimestre,
+			        BLANK(),
+			        DIVIDE(
+			            ValorAtual - ValorAnterior,
+			            ValorAnterior
+			        )
+			    )
+		formatString: ▲+#,##0.0%;▼-#,##0.0%;0.0%
+		displayFolder: YoY %
+		lineageTag: 1676b212-e458-4ca2-9029-7a644d8fb69b
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Total Jobs Displaced YoY%' =
+			
+			VAR TemUmAno =
+			    HASONEVALUE('Date'[year])
+			
+			VAR TemUmTrimestre =
+			    HASONEVALUE('Date'[Year Quarter])
+			
+			VAR ValorAtual =
+			    [Total Jobs Displaced]
+			
+			VAR ValorAnterior =
+			    IF(
+			        TemUmTrimestre,
+			        CALCULATE(
+			            [Total Jobs Displaced],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[Date ID] = MAX('Date'[Date ID]) - 4
+			            )
+			        ),
+			        CALCULATE(
+			            [Total Jobs Displaced],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[year] = MAX('Date'[Year]) - 1
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT TemUmAno && NOT TemUmTrimestre,
+			        BLANK(),
+			        DIVIDE(
+			            ValorAtual - ValorAnterior,
+			            ValorAnterior
+			        )
+			    )
+		formatString: ▲+#,##0.0%;▼-#,##0.0%;0.0%
+		displayFolder: YoY %
+		lineageTag: 5928fb4f-bc96-4f33-8975-33d7dee1a7cb
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Total Jobs Created YoY%' =
+			
+			VAR TemUmAno =
+			    HASONEVALUE('Date'[year])
+			
+			VAR TemUmTrimestre =
+			    HASONEVALUE('Date'[Year Quarter])
+			
+			VAR ValorAtual =
+			    [Total Jobs Created]
+			
+			VAR ValorAnterior =
+			    IF(
+			        TemUmTrimestre,
+			        CALCULATE(
+			            [Total Jobs Created],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[Date ID] = MAX('Date'[Date ID]) - 4
+			            )
+			        ),
+			        CALCULATE(
+			            [Total Jobs Created],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[year] = MAX('Date'[Year]) - 1
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT TemUmAno && NOT TemUmTrimestre,
+			        BLANK(),
+			        DIVIDE(
+			            ValorAtual - ValorAnterior,
+			            ValorAnterior
+			        )
+			    )
+		formatString: ▲+#,##0.0%;▼-#,##0.0%;0.0%
+		displayFolder: YoY %
+		lineageTag: 4635107a-3fee-456b-9661-450444ea15c7
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Net Job Change YoY%' =
+			
+			VAR TemUmAno =
+			    HASONEVALUE('Date'[year])
+			
+			VAR TemUmTrimestre =
+			    HASONEVALUE('Date'[Year Quarter])
+			
+			VAR ValorAtual =
+			    [Net Job Change]
+			
+			VAR ValorAnterior =
+			    IF(
+			        TemUmTrimestre,
+			        CALCULATE(
+			            [Net Job Change],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[Date ID] = MAX('Date'[Date ID]) - 4
+			            )
+			        ),
+			        CALCULATE(
+			            [Net Job Change],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[year] = MAX('Date'[Year]) - 1
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT TemUmAno && NOT TemUmTrimestre,
+			        BLANK(),
+			        DIVIDE(
+			            ValorAtual - ValorAnterior,
+			            ValorAnterior
+			        )
+			    )
+		formatString: ▲+#,##0.0%;▼-#,##0.0%;0.0%
+		displayFolder: YoY %
+		lineageTag: f686da47-9597-45af-8eee-173434b63752
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Job Displacement Rate YoY%' =
+			
+			VAR TemUmAno =
+			    HASONEVALUE('Date'[year])
+			
+			VAR TemUmTrimestre =
+			    HASONEVALUE('Date'[Year Quarter])
+			
+			VAR ValorAtual =
+			    [Job Displacement Rate]
+			
+			VAR ValorAnterior =
+			    IF(
+			        TemUmTrimestre,
+			        CALCULATE(
+			            [Job Displacement Rate],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[Date ID] = MAX('Date'[Date ID]) - 4
+			            )
+			        ),
+			        CALCULATE(
+			            [Job Displacement Rate],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[year] = MAX('Date'[Year]) - 1
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT TemUmAno && NOT TemUmTrimestre,
+			        BLANK(),
+			        DIVIDE(
+			            ValorAtual - ValorAnterior,
+			            ValorAnterior
+			        )
+			    )
+		formatString: ▲+#,##0.0%;▼-#,##0.0%;0.0%
+		displayFolder: YoY %
+		lineageTag: abbfc099-16dd-48fb-bdb1-f697fbe65b86
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Total Workforce Size YoY%' =
+			
+			VAR TemUmAno =
+			    HASONEVALUE('Date'[year])
+			
+			VAR TemUmTrimestre =
+			    HASONEVALUE('Date'[Year Quarter])
+			
+			VAR ValorAtual =
+			    [Total Workforce Size]
+			
+			VAR ValorAnterior =
+			    IF(
+			        TemUmTrimestre,
+			        CALCULATE(
+			            [Total Workforce Size],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[Date ID] = MAX('Date'[Date ID]) - 4
+			            )
+			        ),
+			        CALCULATE(
+			            [Total Workforce Size],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[year] = MAX('Date'[Year]) - 1
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT TemUmAno && NOT TemUmTrimestre,
+			        BLANK(),
+			        DIVIDE(
+			            ValorAtual - ValorAnterior,
+			            ValorAnterior
+			        )
+			    )
+		formatString: ▲+#,##0.0%;▼-#,##0.0%;0.0%
+		displayFolder: YoY %
+		lineageTag: 24e4afa7-ba89-47f4-aa1a-afdf4f70aca8
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Total Reskilling Investment YoY%' =
+			
+			VAR TemUmAno =
+			    HASONEVALUE('Date'[year])
+			
+			VAR TemUmTrimestre =
+			    HASONEVALUE('Date'[Year Quarter])
+			
+			VAR ValorAtual =
+			    [Total Reskilling Investment]
+			
+			VAR ValorAnterior =
+			    IF(
+			        TemUmTrimestre,
+			        CALCULATE(
+			            [Total Reskilling Investment],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[Date ID] = MAX('Date'[Date ID]) - 4
+			            )
+			        ),
+			        CALCULATE(
+			            [Total Reskilling Investment],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[year] = MAX('Date'[Year]) - 1
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT TemUmAno && NOT TemUmTrimestre,
+			        BLANK(),
+			        DIVIDE(
+			            ValorAtual - ValorAnterior,
+			            ValorAnterior
+			        )
+			    )
+		formatString: ▲+#,##0.0%;▼-#,##0.0%;0.0%
+		displayFolder: YoY %
+		lineageTag: 465e4fa3-bca9-4e80-b187-6f0fa8db0c1b
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Investment per Job Displaced YoY%' =
+			
+			VAR TemUmAno =
+			    HASONEVALUE('Date'[year])
+			
+			VAR TemUmTrimestre =
+			    HASONEVALUE('Date'[Year Quarter])
+			
+			VAR ValorAtual =
+			    [Investment per Job Displaced]
+			
+			VAR ValorAnterior =
+			    IF(
+			        TemUmTrimestre,
+			        CALCULATE(
+			            [Investment per Job Displaced],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[Date ID] = MAX('Date'[Date ID]) - 4
+			            )
+			        ),
+			        CALCULATE(
+			            [Investment per Job Displaced],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[year] = MAX('Date'[Year]) - 1
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT TemUmAno && NOT TemUmTrimestre,
+			        BLANK(),
+			        DIVIDE(
+			            ValorAtual - ValorAnterior,
+			            ValorAnterior
+			        )
+			    )
+		formatString: ▲+#,##0.0%;▼-#,##0.0%;0.0%
+		displayFolder: YoY %
+		lineageTag: e120a6b8-f135-45cf-a780-03f6edde8cb7
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Average Wage Change % YoY%' =
+			
+			VAR TemUmAno =
+			    HASONEVALUE('Date'[year])
+			
+			VAR TemUmTrimestre =
+			    HASONEVALUE('Date'[Year Quarter])
+			
+			VAR ValorAtual =
+			    [Average Wage Change %]
+			
+			VAR ValorAnterior =
+			    IF(
+			        TemUmTrimestre,
+			        CALCULATE(
+			            [Average Wage Change %],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[Date ID] = MAX('Date'[Date ID]) - 4
+			            )
+			        ),
+			        CALCULATE(
+			            [Average Wage Change %],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[year] = MAX('Date'[Year]) - 1
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT TemUmAno && NOT TemUmTrimestre,
+			        BLANK(),
+			        DIVIDE(
+			            ValorAtual - ValorAnterior,
+			            ValorAnterior
+			        )
+			    )
+		formatString: ▲+#,##0.0%;▼-#,##0.0%;0.0%
+		displayFolder: YoY %
+		lineageTag: 0e5e489c-86d5-4cc2-bcc6-e63b9b701ead
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Average AI Tool Usage Hours per Week YoY%' =
+			
+			VAR TemUmAno =
+			    HASONEVALUE('Date'[year])
+			
+			VAR TemUmTrimestre =
+			    HASONEVALUE('Date'[Year Quarter])
+			
+			VAR ValorAtual =
+			    [Average AI Tool Usage Hours per Week]
+			
+			VAR ValorAnterior =
+			    IF(
+			        TemUmTrimestre,
+			        CALCULATE(
+			            [Average AI Tool Usage Hours per Week],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[Date ID] = MAX('Date'[Date ID]) - 4
+			            )
+			        ),
+			        CALCULATE(
+			            [Average AI Tool Usage Hours per Week],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[year] = MAX('Date'[Year]) - 1
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT TemUmAno && NOT TemUmTrimestre,
+			        BLANK(),
+			        DIVIDE(
+			            ValorAtual - ValorAnterior,
+			            ValorAnterior
+			        )
+			    )
+		formatString: ▲+#,##0.0%;▼-#,##0.0%;0.0%
+		displayFolder: YoY %
+		lineageTag: 66941108-a689-4a6b-b4dd-bf5098015c01
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Average Data Confidence Score YoY%' =
+			
+			VAR TemUmAno =
+			    HASONEVALUE('Date'[year])
+			
+			VAR TemUmTrimestre =
+			    HASONEVALUE('Date'[Year Quarter])
+			
+			VAR ValorAtual =
+			    [Average Data Confidence Score]
+			
+			VAR ValorAnterior =
+			    IF(
+			        TemUmTrimestre,
+			        CALCULATE(
+			            [Average Data Confidence Score],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[Date ID] = MAX('Date'[Date ID]) - 4
+			            )
+			        ),
+			        CALCULATE(
+			            [Average Data Confidence Score],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[year] = MAX('Date'[Year]) - 1
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT TemUmAno && NOT TemUmTrimestre,
+			        BLANK(),
+			        DIVIDE(
+			            ValorAtual - ValorAnterior,
+			            ValorAnterior
+			        )
+			    )
+		formatString: ▲+#,##0.0%;▼-#,##0.0%;0.0%
+		displayFolder: YoY %
+		lineageTag: c2248abc-fd9f-432e-8079-d9283f3edb04
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Average Productivity Impact Last Period' =
+			VAR UltimoPeriodo =
+			    MAXX(
+			        FILTER(
+			            ALL('Date'[Date ID]),
+			            NOT ISBLANK(
+			                CALCULATE([Average Productivity Impact])
+			            )
+			    ),
+			    'Date'[Date ID])
+			
+			RETURN
+			    CALCULATE(
+			        [Average Productivity Impact],
+			            'Date'[Date ID] = UltimoPeriodo
+			        )
+		formatString: 0.00
+		lineageTag: 917676f1-7f51-4254-ab8a-29f24e3453f8
+
+	measure 'Average Displacement Risk Last Period' =
+			VAR UltimoPeriodo =
+			    MAXX(
+			        FILTER(
+			            ALL('Date'[Date ID]),
+			            NOT ISBLANK(
+			                CALCULATE([Average Displacement Risk])
+			            )
+			    ),
+			    'Date'[Date ID])
+			
+			RETURN
+			    CALCULATE(
+			        [Average Displacement Risk],
+			            'Date'[Date ID] = UltimoPeriodo
+			        )
+		formatString: #,0.00
+		lineageTag: 4204b882-3f51-4622-afc6-7ee7c7be9db1
+
+	measure 'Average Data Confidence Score Last Period' =
+			VAR UltimoPeriodo =
+			    MAXX(
+			        FILTER(
+			            ALL('Date'[Date ID]),
+			            NOT ISBLANK(
+			                CALCULATE([Average Data Confidence Score])
+			            )
+			    ),
+			    'Date'[Date ID])
+			
+			RETURN
+			    CALCULATE(
+			        [Average Data Confidence Score],
+			            'Date'[Date ID] = UltimoPeriodo
+			        )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 105ce133-3580-4785-849e-8ae651cc5233
+
+	measure 'Average Wage Change % Last Period' =
+			VAR UltimoPeriodo =
+			    MAXX(
+			        FILTER(
+			            ALL('Date'[Date ID]),
+			            NOT ISBLANK(
+			                CALCULATE([Average Wage Change %])
+			            )
+			    ),
+			    'Date'[Date ID])
+			
+			RETURN
+			    CALCULATE(
+			        [Average Wage Change %],
+			            'Date'[Date ID] = UltimoPeriodo
+			        )
+		formatString: 0.00%
+		lineageTag: bf6c6f89-e384-4f07-a664-6ecae2ec7a36
+
+	measure 'Job Displacement Rate Last Period' =
+			VAR UltimoPeriodo =
+			    MAXX(
+			        FILTER(
+			            ALL('Date'[Date ID]),
+			            NOT ISBLANK(
+			                CALCULATE([Job Displacement Rate])
+			            )
+			    ),
+			    'Date'[Date ID])
+			
+			RETURN
+			    CALCULATE(
+			        [Job Displacement Rate],
+			            'Date'[Date ID] = UltimoPeriodo
+			        )
+		formatString: 0.00%
+		lineageTag: a735b49d-0e70-480a-b737-90bf97f3e4eb
+
+	measure 'Total Workforce Size Last Period' =
+			VAR UltimoPeriodo =
+			    MAXX(
+			        FILTER(
+			            ALL('Date'[Date ID]),
+			            NOT ISBLANK(
+			                CALCULATE([Total Workforce Size])
+			            )
+			    ),
+			    'Date'[Date ID])
+			
+			RETURN
+			    CALCULATE(
+			        [Total Workforce Size],
+			            'Date'[Date ID] = UltimoPeriodo
+			        )
+		formatString: #,0
+		lineageTag: d6e8bf7a-30f7-4b30-bc43-aa97e56f6b6d
+
+	measure 'Total Jobs Displaced Last Period' =
+			VAR UltimoPeriodo =
+			    MAXX(
+			        FILTER(
+			            ALL('Date'[Date ID]),
+			            NOT ISBLANK(
+			                CALCULATE([Total Jobs Displaced])
+			            )
+			    ),
+			    'Date'[Date ID])
+			
+			RETURN
+			    CALCULATE(
+			        [Total Jobs Displaced],
+			            'Date'[Date ID] = UltimoPeriodo
+			        )
+		formatString: #,0
+		lineageTag: 10619ae8-7968-4912-a57c-71fc66c3678a
+
+	measure 'Total Jobs Created Last Period' =
+			VAR UltimoPeriodo =
+			    MAXX(
+			        FILTER(
+			            ALL('Date'[Date ID]),
+			            NOT ISBLANK(
+			                CALCULATE([Total Jobs Created])
+			            )
+			    ),
+			    'Date'[Date ID])
+			
+			RETURN
+			    CALCULATE(
+			        [Total Jobs Created],
+			            'Date'[Date ID] = UltimoPeriodo
+			        )
+		formatString: #,0
+		lineageTag: fbcd119f-7bd6-430d-b3d8-d06785c1e89b
+
+	measure 'Net Job Change Last Period' =
+			VAR UltimoPeriodo =
+			    MAXX(
+			        FILTER(
+			            ALL('Date'[Date ID]),
+			            NOT ISBLANK(
+			                CALCULATE([Net Job Change])
+			            )
+			    ),
+			    'Date'[Date ID])
+			
+			RETURN
+			    CALCULATE(
+			        [Net Job Change],
+			            'Date'[Date ID] = UltimoPeriodo
+			        )
+		formatString: #,0
+		lineageTag: 16c789a2-596e-4465-8d7f-7939c552d6a8
+
+	measure 'Total Reskilling Investment Last Period' =
+			VAR UltimoPeriodo =
+			    MAXX(
+			        FILTER(
+			            ALL('Date'[Date ID]),
+			            NOT ISBLANK(
+			                CALCULATE([Total Reskilling Investment])
+			            )
+			    ),
+			    'Date'[Date ID])
+			
+			RETURN
+			    CALCULATE(
+			        [Total Reskilling Investment],
+			            'Date'[Date ID] = UltimoPeriodo
+			        )
+		formatString: $#,0
+		lineageTag: 453e7e55-3222-448d-851b-d3c207c634fb
+
+	measure 'Investment per Job Displaced Last Period' =
+			VAR UltimoPeriodo =
+			    MAXX(
+			        FILTER(
+			            ALL('Date'[Date ID]),
+			            NOT ISBLANK(
+			                CALCULATE([Investment per Job Displaced])
+			            )
+			    ),
+			    'Date'[Date ID])
+			
+			RETURN
+			    CALCULATE(
+			        [Investment per Job Displaced],
+			            'Date'[Date ID] = UltimoPeriodo
+			        )
+		formatString: $#,0.00
+		lineageTag: eb03eb69-de1e-4539-8b59-87551f7f2cb4
+
+	measure 'Total AI Adoption Rate YoY% Color' =
+			VAR ValorYoY = [Total AI Adoption Rate YoY%]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ValorYoY), "#808080",
+			        ValorYoY > 0, "#006400",
+			        ValorYoY < 0, "#C00000",
+			        "#808080"
+			    )
+		displayFolder: YoY % Colors
+		lineageTag: 58bc12e4-a287-4b4e-85b5-a3190c918845
+
+	measure 'Average Productivity Impact YoY% Color' =
+			VAR ValorYoY = [Average Productivity Impact YoY%]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ValorYoY), "#808080",
+			        ValorYoY > 0, "#006400",
+			        ValorYoY < 0, "#C00000",
+			        "#808080"
+			    )
+		displayFolder: YoY % Colors
+		lineageTag: 64a26c75-4158-4197-b43f-5d77ebb7d2e1
+
+	measure 'Average Displacement Risk YoY% Color' =
+			VAR ValorYoY = [Average Displacement Risk YoY%]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ValorYoY), "#808080",
+			        ValorYoY > 0, "#C00000",
+			        ValorYoY < 0, "#006400",
+			        "#808080"
+			    )
+		displayFolder: YoY % Colors
+		lineageTag: 95fc997e-bac6-4e79-937c-2239d2e915b8
+
+	measure 'Total Jobs Displaced YoY% Color' =
+			VAR ValorYoY = [Total Jobs Displaced YoY%]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ValorYoY), "#808080",
+			        ValorYoY > 0, "#006400",
+			        ValorYoY < 0, "#C00000",
+			        "#808080"
+			    )
+		displayFolder: YoY % Colors
+		lineageTag: a22f5dc7-7931-4a15-a653-ddcca6bec441
+
+	measure 'Total Jobs Created YoY% Color' =
+			VAR ValorYoY = [Total Jobs Created YoY%]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ValorYoY), "#808080",
+			        ValorYoY > 0, "#006400",
+			        ValorYoY < 0, "#C00000",
+			        "#808080"
+			    )
+		displayFolder: YoY % Colors
+		lineageTag: 3510d2dc-2dc6-4bf1-ad0b-0f02d0b46a8d
+
+	measure 'Net Job Change YoY% Color' =
+			VAR ValorYoY = [Net Job Change YoY%]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ValorYoY), "#808080",
+			        ValorYoY > 0, "#C00000",
+			        ValorYoY < 0, "#006400",
+			        "#808080"
+			    )
+		displayFolder: YoY % Colors
+		lineageTag: fa33805b-0e54-4b69-8fd3-132a3b50537c
+
+	measure 'Job Displacement Rate YoY% Color' =
+			VAR ValorYoY = [Job Displacement Rate YoY%]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ValorYoY), "#808080",
+			        ValorYoY > 0, "#C00000",
+			        ValorYoY < 0, "#006400",
+			        "#808080"
+			    )
+		displayFolder: YoY % Colors
+		lineageTag: 3ba8a2eb-723a-4ebf-8334-756af385c962
+
+	measure 'Total Workforce Size YoY% Color' =
+			VAR ValorYoY = [Total Workforce Size YoY%]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ValorYoY), "#808080",
+			        ValorYoY > 0, "#006400",
+			        ValorYoY < 0, "#C00000",
+			        "#808080"
+			    )
+		displayFolder: YoY % Colors
+		lineageTag: 197bbab8-d56a-4050-aa08-9e0a8e2cb2fe
+
+	measure 'Total Reskilling Investment YoY% Color' =
+			VAR ValorYoY = [Total Reskilling Investment YoY%]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ValorYoY), "#808080",
+			        ValorYoY > 0, "#006400",
+			        ValorYoY < 0, "#C00000",
+			        "#808080"
+			    )
+		displayFolder: YoY % Colors
+		lineageTag: b2e344fd-4909-44b9-8a77-fd032db7350a
+
+	measure 'Investment per Job Displaced YoY% Color' =
+			VAR ValorYoY = [Investment per Job Displaced YoY%]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ValorYoY), "#808080",
+			        ValorYoY > 0, "#006400",
+			        ValorYoY < 0, "#C00000",
+			        "#808080"
+			    )
+		displayFolder: YoY % Colors
+		lineageTag: 1fea20a3-1bbe-4f45-94dd-c2cdf75c2364
+
+	measure 'Average Wage Change % YoY% Color' =
+			VAR ValorYoY = [Average Wage Change % YoY%]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ValorYoY), "#808080",
+			        ValorYoY > 0, "#006400",
+			        ValorYoY < 0, "#C00000",
+			        "#808080"
+			    )
+		displayFolder: YoY % Colors
+		lineageTag: 96270301-7b48-49ae-bee2-3a070cc96791
+
+	measure 'Average AI Tool Usage Hours per Week YoY% Color' =
+			VAR ValorYoY = [Average AI Tool Usage Hours per Week YoY%]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ValorYoY), "#808080",
+			        ValorYoY > 0, "#006400",
+			        ValorYoY < 0, "#C00000",
+			        "#808080"
+			    )
+		displayFolder: YoY % Colors
+		lineageTag: cc529680-4fe1-4481-b83a-5454cdbf5a42
+
+	measure 'Average Data Confidence Score YoY% Color' =
+			VAR ValorYoY = [Average Data Confidence Score YoY%]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ValorYoY), "#808080",
+			        ValorYoY > 0, "#006400",
+			        ValorYoY < 0, "#C00000",
+			        "#808080"
+			    )
+		displayFolder: YoY % Colors
+		lineageTag: 58a62afd-b8b3-4a58-bfc2-52e63637e5ec
+
+	/// Helper measure to shade the background of a chart during the Generative AI Era. Plot as a column series on a secondary axis (gap width 0%, light/transparent fill, secondary axis hidden with max fixed at 1) behind a line chart.
+	measure 'Generative AI Era Highlight' = IF(SELECTEDVALUE('Date'[Generative AI Era], FALSE()), 1)
+		formatString: 0
+		displayFolder: Chart Helpers
+		lineageTag: 32f4c794-9ae0-46e8-a1dc-990a5d4d2ea2
+
+	measure 'Max Total AI Adoption' =
+			
+			VAR MaxValor =
+			    MAXX (
+			        ALLSELECTED ( 'Date'[Date ID] ),
+			        [Total AI Adoption Rate Last Period]
+			    )
+			RETURN
+			    IF ( [Total AI Adoption Rate Last Period] = MaxValor, [Total AI Adoption Rate Last Period] )
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 4f5131c1-1c76-4af3-83b8-f3a598eaf1a0
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Average Reskilling Duration (Months)' = AVERAGE('Skill Category'[Median Reskilling Duration (Months)])
+		formatString: 0.0
+		lineageTag: b6af231e-d8f5-4552-873a-077baa0228d1
+
+	measure 'Average AI Replaceability Score' = AVERAGE('Skill Category'[AI Replaceability Score])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4e415dde-f3f8-4624-8f5a-314bbfc38f48
+
+	measure 'Rank Industry Displacement Risk' =
+			
+			IF(
+			    ISINSCOPE('Skill Category'[Skill Category]),
+			    RANKX(ALLSELECTED('Skill Category'[Skill Category]), [Average Displacement Risk], , DESC),
+			    IF(
+			        ISINSCOPE('Industry'[Industry]),
+			        RANKX(ALLSELECTED('Industry'[Industry]), [Average Displacement Risk], , DESC),
+			        RANKX(ALLSELECTED('Industry'[Sector]), [Average Displacement Risk], , DESC)
+			    )
+			)
+		formatString: 0
+		displayFolder: Chart Helpers
+		lineageTag: 93b74b69-9583-4a87-9ab4-301ae4e70fe6
+
+	measure 'Bar Chart Color' =
+			
+			IF(
+			    [Rank Industry Displacement Risk] <= 3,
+			    "#1F4E9E",   -- cor de destaque (ex: azul forte)
+			    "#C7D3E8"    -- cor neutra pros demais
+			)
+		displayFolder: Chart Helpers
+		lineageTag: e107d6e6-4956-4738-9b44-f42e3c83f060
+
+	measure 'Job Replacement Ratio' =
+			
+			VAR JobsDeslocados = [Total Jobs Displaced]
+			VAR JobsCriados = [Total Jobs Created]
+			RETURN
+			    DIVIDE(JobsCriados, JobsDeslocados, BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f97aa113-f286-490d-bc43-8a1998720487
+
+	measure 'Job Replacement Ratio YoY%' =
+			
+			VAR TemUmAno =
+			    HASONEVALUE('Date'[year])
+			
+			VAR TemUmTrimestre =
+			    HASONEVALUE('Date'[Year Quarter])
+			
+			VAR ValorAtual =
+			    [Job Replacement Ratio]
+			
+			VAR ValorAnterior =
+			    IF(
+			        TemUmTrimestre,
+			        CALCULATE(
+			            [Job Replacement Ratio],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[Date ID] = MAX('Date'[Date ID]) - 4
+			            )
+			        ),
+			        CALCULATE(
+			            [Job Replacement Ratio],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[year] = MAX('Date'[Year]) - 1
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT TemUmAno && NOT TemUmTrimestre,
+			        BLANK(),
+			        DIVIDE(
+			            ValorAtual - ValorAnterior,
+			            ValorAnterior
+			        )
+			    )
+		formatString: ▲+#,##0.0%;▼-#,##0.0%;0.0%
+		displayFolder: YoY %
+		lineageTag: 7f983e02-a347-4905-be38-dc9d1fcadd17
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Job Replacement Ratio YoY% Color' =
+			VAR ValorYoY = [Job Replacement Ratio YoY%]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ValorYoY), "#808080",
+			        ValorYoY > 0, "#006400",
+			        ValorYoY < 0, "#C00000",
+			        "#808080"
+			    )
+		displayFolder: YoY % Colors
+		lineageTag: 30a67829-7104-477a-8e17-5faccbb170e0
+
+	measure 'Avg Investment as % of Revenue' =
+			
+			AVERAGEX(
+			    VALUES('Industry'[Industry ID]),
+			    CALCULATE(AVERAGE('Industry'[AI Investment % Revenue]))
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1f73c616-eda9-4861-aad9-93f857140090
+
+	measure 'Avg Investment as % of Revenue YoY%' =
+			
+			VAR TemUmAno =
+			    HASONEVALUE('Date'[year])
+			
+			VAR TemUmTrimestre =
+			    HASONEVALUE('Date'[Year Quarter])
+			
+			VAR ValorAtual =
+			    [Avg Investment as % of Revenue]
+			
+			VAR ValorAnterior =
+			    IF(
+			        TemUmTrimestre,
+			        CALCULATE(
+			            [Avg Investment as % of Revenue],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[Date ID] = MAX('Date'[Date ID]) - 4
+			            )
+			        ),
+			        CALCULATE(
+			            [Avg Investment as % of Revenue],
+			            FILTER(
+			                ALL('Date'),
+			                'Date'[year] = MAX('Date'[Year]) - 1
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT TemUmAno && NOT TemUmTrimestre,
+			        BLANK(),
+			        DIVIDE(
+			            ValorAtual - ValorAnterior,
+			            ValorAnterior
+			        )
+			    )
+		formatString: ▲+#,##0.0%;▼-#,##0.0%;0.0%
+		displayFolder: YoY %
+		lineageTag: 1a793df8-270c-4785-9f3e-f13d321b38de
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Avg Investment as % of Revenue YoY% Color' =
+			VAR ValorYoY = [Avg Investment as % of Revenue YoY%]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ValorYoY), "#808080",
+			        ValorYoY > 0, "#006400",
+			        ValorYoY < 0, "#C00000",
+			        "#808080"
+			    )
+		displayFolder: YoY % Colors
+		lineageTag: 74114bec-38a2-44e3-ad6a-2edd01d7f502
+
+	column 'Index ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b274794c-1efc-44c8-8a71-2630e07a1874
+		summarizeBy: none
+		sourceColumn: index_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5fddf5f1-b2db-43fd-ac38-31acf66b5791
+		summarizeBy: none
+		sourceColumn: country_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Industry ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0bcdf3be-4b97-4b57-993d-fc61070c19d9
+		summarizeBy: none
+		sourceColumn: industry_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Skill Category ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bf2c3f36-1a5d-4861-b863-b36da1752eff
+		summarizeBy: none
+		sourceColumn: skill_category_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bbe989a5-7227-41f4-bcdb-638896c3abcc
+		summarizeBy: none
+		sourceColumn: date_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AI Adoption Rate'
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: 1bb06b70-4c3f-40a1-b385-729013ec4331
+		summarizeBy: none
+		sourceColumn: ai_adoption_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Productivity Impact Score'
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: ff93242a-6c4c-47e5-8c08-c220b6365986
+		summarizeBy: none
+		sourceColumn: productivity_impact_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Displacement Risk Index'
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: 2a0f72a0-bbeb-49c9-a9f0-4a82c25f0646
+		summarizeBy: none
+		sourceColumn: displacement_risk_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Jobs Displaced Count'
+		dataType: double
+		formatString: 0
+		lineageTag: e57494a7-6fc8-4a6a-b4fa-da8a3458fb49
+		summarizeBy: none
+		sourceColumn: jobs_displaced_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Jobs Created Count'
+		dataType: double
+		formatString: 0
+		lineageTag: 1c56647f-495d-496d-888d-999153f9bbaa
+		summarizeBy: none
+		sourceColumn: jobs_created_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reskilling Investment USD'
+		dataType: decimal
+		formatString: #,0
+		lineageTag: d14ce2c9-0c4e-4eb3-8fd1-8724ad3ac256
+		summarizeBy: none
+		sourceColumn: reskilling_investment_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Avg Wage Change %'
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: fed51394-03a9-4675-b757-251404b0097d
+		summarizeBy: none
+		sourceColumn: avg_wage_change_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AI Tool Usage Hours per Week'
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: f0b7de10-6d36-4964-82cf-0ff26c637557
+		summarizeBy: none
+		sourceColumn: ai_tool_usage_hours_per_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workforce Size'
+		dataType: int64
+		formatString: 0
+		lineageTag: 94fbb9c1-07f5-44af-986c-0afb97f478b1
+		summarizeBy: none
+		sourceColumn: workforce_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Confidence Score'
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: 3b330c54-046d-4fc0-adbf-3ccfa26858be
+		summarizeBy: none
+		sourceColumn: data_confidence_score
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Workforce AI Index' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/mvbfontes/powerbi_onyxdata/main/data/fact_workforce_ai_index.csv"),[Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"index_id", Int64.Type}, {"country_id", Int64.Type}, {"industry_id", Int64.Type}, {"skill_category_id", Int64.Type}, {"date_id", Int64.Type}, {"ai_adoption_rate", Currency.Type}, {"productivity_impact_score", Currency.Type}, {"displacement_risk_index", Currency.Type}, {"jobs_displaced_count", Number.Type}, {"jobs_created_count", Number.Type}, {"reskilling_investment_usd", Currency.Type}, {"avg_wage_change_pct", Currency.Type}, {"ai_tool_usage_hours_per_week", Currency.Type}, {"workforce_size", Int64.Type}, {"data_confidence_score", Currency.Type}},"en-US")
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
